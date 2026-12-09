@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCTU Lost ID Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">GCTU</span>
+        <div>
+          <h1 class="brand-title">GCTU Lost ID Portal</h1>
+          <p class="brand-subtitle">Report or check missing student IDs safely</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-view="report" aria-selected="true">
+          Report Missing ID
+        </button>
+        <button type="button" class="nav-btn" data-view="board" aria-selected="false">
+          Lost But Found <span id="board-count" class="count-pill">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- REPORT MISSING ID VIEW -->
+    <section id="view-report" class="view active" aria-labelledby="report-heading">
+      <div class="card form-card">
+        <div class="card-header">
+          <span class="status-tag">Submission Form</span>
+          <h2 id="report-heading">Report a Missing Student ID</h2>
+          <p class="muted">
+            Enter the 10-digit GCTU student ID and the holder's last name. Only masked details are shown publicly.
+          </p>
+        </div>
+
+        <form id="report-form" novalidate>
+          <div class="form-group">
+            <label for="id-number">Student ID Number <span class="req">*</span></label>
+            <input
+              type="text"
+              id="id-number"
+              name="idNumber"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="e.g., 2526202020"
+              autocomplete="off"
+              required
+            />
+            <small class="hint">Must be exactly 10 digits (0–9 only, no spaces or letters).</small>
+          </div>
+
+          <div class="form-group">
+            <label for="last-name">Holder's Last Name <span class="req">*</span></label>
+            <input
+              type="text"
+              id="last-name"
+              name="lastName"
+              placeholder="e.g., Mensah"
+              autocomplete="family-name"
+              required
+            />
+            <small class="hint">Letters only, at least 3 characters (used for the 3-letter name hint).</small>
+          </div>
+
+          <div id="form-feedback" class="feedback hidden" role="alert" aria-live="polite"></div>
+
+          <button type="submit" class="btn-primary">Submit Missing ID Report</button>
+        </form>
+      </div>
+
+      <aside class="card info-card">
+        <h3>How Privacy Protection Works</h3>
+        <ul class="info-list">
+          <li><strong>Masked ID:</strong> Full numbers are never displayed publicly—only the last 2 digits appear (e.g., <code>****20</code>).</li>
+          <li><strong>Surname Hint:</strong> Only the last 3 letters of the holder's last name are shown to help owners recognize their ID.</li>
+          <li><strong>Duplicate Check:</strong> Already-reported IDs will not be added twice.</li>
+        </ul>
+        <button type="button" id="go-to-board-btn" class="btn-secondary">
+          View Lost But Found List &rarr;
+        </button>
+      </aside>
+    </section>
+
+    <!-- LOST BUT FOUND VIEW -->
+    <section id="view-board" class="view" aria-labelledby="board-heading">
+      <div class="board-toolbar card">
+        <div>
+          <span class="status-tag">Lost But Found</span>
+          <h2 id="board-heading">Reported Missing IDs</h2>
+          <p class="muted">Sorted newest first. Contact GCTU security or campus administration if you recognize your ID.</p>
+        </div>
+
+        <div class="search-box">
+          <label for="search-input" class="sr-only">Filter by last 2 digits or last 3 letters</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Filter by last 2 digits or 3 letters..."
+          />
+        </div>
+      </div>
+
+      <div id="reports-grid" class="reports-grid" aria-live="polite"></div>
+
+      <div id="empty-state" class="card empty-state hidden">
+        <p>No matching missing ID reports found.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GCTU Lost ID Portal</span>
+      <span>Privacy-safe public listing</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,  initial-scale=1.0" />
+    <title>GCTU Lost ID Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="brand-bage">GCTU</span>
+            </div>
+            <h1 class="brand-title">GCTU Lost ID portal</h1>
+            <p class="brand-subtitle">Report or check missing student IDs safely</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="primary Navigation">
+            <button type="button" class="nav-btn active" data-view="report" aria-selected="true">
+                Report Missing ID
+            </button>
+            <button type="button" class="nav-btn" data-view="board" aria-selected="false">
+                Lost But Found <span id="board-count" class="count-pill">0</span>
+            </button>
+        </nav>
+    </div>
+    </header>
+
+    <main class="container main-content">
+        <!--REPORT MISSING ID VIEW-->
+        <section id="view-report" class="view active" aria-labelledby="report-heading">
+            <div class="card form-card">
+                <div class="card-header">
+                    <span class="status-tag">Submission Form</span>
+                    <h2 id="report-heading">Report a Missing Student ID</h2>
+                    <p class="muted">
+                        Enter the 10-digit GCTU student ID and the holder's last name. Only masked details are shown publicly.
+                    </p>
+                </div>
+
+                <form id="report-form" novalidate>
+                    <div class="form-group">
+                        <label for="id-number">Student ID Number <span class="req">*</span></label>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+</body>
+</html>
